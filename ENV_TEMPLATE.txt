@@ -1,0 +1,27 @@
+Environment Variables Template
+================================
+
+Database Configuration:
+DATABASE_URL=mysql://user:password@host:port/database
+
+Authentication:
+JWT_SECRET=your-secret-key-min-32-chars
+
+Server Configuration:
+NODE_ENV=production
+PORT=3000
+
+Email Configuration (Optional):
+SMTP_SERVER=smtp.gmail.com
+SMTP_PORT=587
+SMTP_EMAIL=your-email@gmail.com
+SMTP_PASSWORD=your-app-password
+
+Manus OAuth (Optional):
+VITE_APP_ID=your-app-id
+OAUTH_SERVER_URL=https://oauth.manus.im
+OWNER_OPEN_ID=your-owner-id
+
+Manus Storage (Optional):
+BUILT_IN_FORGE_API_URL=https://forge.manus.im
+BUILT_IN_FORGE_API_KEY=your-api-key

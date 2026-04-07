@@ -1,0 +1,64 @@
+Backend Migration Guide - أبو برمان للمقاولات
+================================================
+
+محتويات الملفات:
+- server/          : كل كود Backend
+- drizzle/         : Database schema و migrations
+- package.json     : Dependencies
+- drizzle.config.ts: Database configuration
+
+متغيرات البيئة المطلوبة:
+=========================
+
+الإلزامية:
+DATABASE_URL=mysql://user:password@host:port/database
+JWT_SECRET=your-secret-key-min-32-chars
+NODE_ENV=production
+PORT=3000
+
+اختيارية:
+SMTP_SERVER=smtp.gmail.com
+SMTP_PORT=587
+SMTP_EMAIL=your-email@gmail.com
+SMTP_PASSWORD=your-app-password
+VITE_APP_ID=your-app-id
+OAUTH_SERVER_URL=https://oauth.manus.im
+OWNER_OPEN_ID=your-owner-id
+BUILT_IN_FORGE_API_URL=https://forge.manus.im
+BUILT_IN_FORGE_API_KEY=your-api-key
+
+خطوات النقل:
+============
+
+1. git clone <your-repo>
+2. cd backend-backup
+3. اضبط متغيرات البيئة
+4. pnpm install
+5. pnpm db:push
+6. pnpm start
+
+API Endpoints:
+==============
+
+Public:
+- /api/trpc/ratings.getAll
+- /api/trpc/ratings.create
+- /api/trpc/auth.me
+
+Protected:
+- /api/trpc/subscriptions.login
+- /api/trpc/subscriptions.register
+- /api/trpc/subscriptions.logout
+- /api/trpc/user.getSettings
+- /api/trpc/user.updateSettings
+
+ملاحظات:
+========
+
+1. البيانات محفوظة تماماً في TiDB
+2. لا فقدان عند النقل
+3. استبدل OAuth و Storage إذا أردت استقلالية كاملة
+4. اختبر كل endpoint بعد النقل
+
+تاريخ الإنشاء: 2026-04-04
+الحالة: جاهز للنقل ✅
